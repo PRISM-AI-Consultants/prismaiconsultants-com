@@ -3,8 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
+import { getFacts } from "@/lib/facts";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   alternates: { canonical: "/lehigh-valley-ai-consulting" },
   title:
     "AI Consulting & Systems Architecture in the Lehigh Valley",
@@ -28,9 +29,18 @@ export const metadata: Metadata = {
     title:
       "AI Consulting & Systems Architecture in the Lehigh Valley",
     description:
-      "Production AI systems for Lehigh Valley businesses, built and run inside your business. 100+ client builds. Based in Allentown, PA.",
+      "Production AI systems for Lehigh Valley businesses, built and run inside your business. {client_builds} client builds. Based in Allentown, PA.",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const facts = await getFacts();
+  const og = baseMetadata.openGraph as { title: string; description: string };
+  return {
+    ...baseMetadata,
+    openGraph: { ...og, description: og.description.replace("{client_builds}", facts.client_builds) },
+  };
+}
 
 const CALENDLY_URL =
   "https://calendly.com/prismaiconsultants/introductory-call";
@@ -77,7 +87,7 @@ const reasons = [
     icon: "\u{2699}\uFE0F",
     title: "Production Systems, Not Slide Decks",
     description:
-      "100+ client builds. Every engagement produces working software that runs in your business, not a PDF with recommendations.",
+      "{client_builds} client builds. Every engagement produces working software that runs in your business, not a PDF with recommendations.",
   },
   {
     icon: "\u{1F4B0}",
@@ -144,7 +154,8 @@ const successStories = [
   },
 ];
 
-export default function LehighValleyAIConsultingPage() {
+export default async function LehighValleyAIConsultingPage() {
+  const facts = await getFacts();
   return (
     <>
       {/* LocalBusiness Schema */}
@@ -227,7 +238,7 @@ export default function LehighValleyAIConsultingPage() {
                         {reason.title}
                       </h3>
                       <p className="mt-2 text-muted-foreground">
-                        {reason.description}
+                        {reason.description.replace("{client_builds}", facts.client_builds)}
                       </p>
                     </div>
                   </div>
@@ -240,7 +251,7 @@ export default function LehighValleyAIConsultingPage() {
                       {reason.title}
                     </h3>
                     <p className="mt-2 text-muted-foreground">
-                      {reason.description}
+                      {reason.description.replace("{client_builds}", facts.client_builds)}
                     </p>
                   </>
                 )}

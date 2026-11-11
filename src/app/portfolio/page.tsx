@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FACTS_URL, FALLBACK } from "@/lib/facts";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
@@ -27,6 +28,13 @@ const CALENDLY_URL =
   "https://calendly.com/prismaiconsultants/introductory-call";
 
 export default function PortfolioPage() {
+  const [clientBuilds, setClientBuilds] = useState(FALLBACK.client_builds);
+  useEffect(() => {
+    fetch(FACTS_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d?.facts?.client_builds?.display && setClientBuilds(d.facts.client_builds.display))
+      .catch(() => {});
+  }, []);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("all");
 
   const filtered =
@@ -98,13 +106,13 @@ export default function PortfolioPage() {
               The Numbers
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-              100+ client builds. 25 of them featured here.
+              {clientBuilds} client builds. 25 of them featured here.
               Most built in days, not months.
             </p>
             <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
               <div className="text-center">
                 <p className="text-3xl font-extrabold text-accent md:text-4xl">
-                  100+
+                  {clientBuilds}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Client Builds
