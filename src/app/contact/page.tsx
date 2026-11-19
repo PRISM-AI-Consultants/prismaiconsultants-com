@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CalendlyEmbed } from "@/components/ui/calendly-embed";
+import { faqItems } from "@/data/faq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -157,6 +158,25 @@ export default function ContactPage() {
           </div>
         </Container>
       </Section>
+      <Section>
+        <Container>
+          <h2 className="text-2xl font-bold">Before you reach out</h2>
+          <p className="mt-2 max-w-3xl opacity-80">
+            PRISM AI Consultants is based in Allentown, Pennsylvania, and works with businesses across the Lehigh Valley and remotely nationwide. These are the questions people ask most before a first call.
+          </p>
+          <div className="mt-6 grid gap-6">
+            {CONTACT_FAQ.map((f) => (
+              <div key={f.question}>
+                <h3 className="font-semibold">{f.question}</h3>
+                <p className="mt-2 max-w-3xl">{f.answer}</p>
+              </div>
+            ))}
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: CONTACT_FAQ.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }) }} />
+        </Container>
+      </Section>
     </>
   );
 }
+
+const CONTACT_FAQ = faqItems.filter((f) => ["How much does AI consulting cost?", "What should I expect in my first session with PRISM?", "Do I need technical knowledge to work with an AI consultant?", "How does PRISM handle data security with AI systems?"].includes(f.question));

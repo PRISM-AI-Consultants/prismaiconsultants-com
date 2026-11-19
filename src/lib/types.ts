@@ -62,6 +62,7 @@ export interface SpeakingEvent {
 }
 
 export interface BlogPost {
+  noindex?: boolean;
   title: string;
   slug: string;
   date: string;

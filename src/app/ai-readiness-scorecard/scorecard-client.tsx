@@ -17,7 +17,7 @@ const questions = [
       { score: 5, label: "Over 40 hrs" },
     ],
     insight:
-      "Teams averaging 20+ hours on repetitive work typically reclaim 60-80% of that time within 90 days of AI deployment.",
+      "Repetitive, rule-based work is usually the first place AI gives time back, because the steps are already known and the output looks the same each time.",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const questions = [
       { score: 5, label: "10+ tools" },
     ],
     insight:
-      "Disconnected systems create data silos. AI integration layers eliminate copy-paste workflows and reduce errors by 90%.",
+      "Disconnected systems create data silos. An AI integration layer removes copy-paste work between tools, which is where most manual errors come from.",
   },
   {
     id: 3,
@@ -57,7 +57,7 @@ const questions = [
       { score: 5, label: "Over 2 weeks" },
     ],
     insight:
-      "Automated onboarding sequences reduce client ramp-up time by 70% and improve first-week satisfaction scores.",
+      "Automated onboarding sequences give every new client the same complete start, without depending on who is available that week.",
   },
   {
     id: 5,
@@ -82,7 +82,7 @@ const tiers = [
     borderColor: "border-green-400/30",
     headline: "You're early. That's a good thing.",
     description:
-      "One well-placed AI system could save your team 10+ hours per week. You have the advantage of building smart from the start instead of retrofitting broken processes. A single automation sprint would put you ahead of 80% of businesses your size.",
+      "One well-placed AI system on your most repeated task is the right first move. You have the advantage of building smart from the start instead of retrofitting broken processes, and a single automation sprint puts a working system in place fast.",
     cta: "A Momentum Sprint would set the foundation.",
   },
   {

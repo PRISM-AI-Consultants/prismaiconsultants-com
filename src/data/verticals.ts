@@ -55,7 +55,7 @@ export const verticals: Vertical[] = [
       "PRISM builds and runs production AI systems inside financial advisory, business valuation, insurance, and capital advisory firms. Real builds, real numbers, based in Allentown PA.",
     h1: "AI for financial advisory, valuation, and capital advisory firms",
     answer:
-      "Financial firms get the most out of AI when it is built into the work that already takes the longest: research, report preparation, client follow up, and training. PRISM builds those systems inside the firm, with the team, and then keeps them running. We have delivered six production systems across business valuation, financial advisory, insurance, and capital advisory, including a research agent that cut four to five hours out of every valuation report.",
+      "Financial firms get the most out of AI when it is built into the work that already takes the longest: research, report preparation, client follow up, and training. PRISM builds those systems inside the firm, with the team, and then keeps them running. We have delivered six production systems across business valuation, financial advisory, insurance, and capital advisory, including a research agent that prepares the comparable-transaction research behind every valuation report.",
     problems: [
       {
         heading: "What should a financial advisory firm automate with AI first?",
@@ -102,7 +102,7 @@ export const verticals: Vertical[] = [
     faqs: [
       {
         q: "How long does it take to get an AI system running in a financial firm?",
-        a: "Days rather than months for a single system. The valuation research agent and the law firm performance dashboard were both built and deployed in about two days. Larger programs like a full CRM and AI business system run longer because they touch more of the operation.",
+        a: "Days rather than months for a single system. The law firm performance dashboard was built and deployed in two days, and the valuation research agent in under a week. Larger programs like a full CRM and AI business system run longer because they touch more of the operation.",
       },
       {
         q: "Do we need a technical person on staff?",
@@ -119,6 +119,9 @@ export const verticals: Vertical[] = [
     ],
   },
 ];
+
+import { newVerticals } from "./verticals.new";
+verticals.push(...newVerticals);
 
 export function getVertical(slug: string): Vertical | undefined {
   return verticals.find((v) => v.slug === slug);
