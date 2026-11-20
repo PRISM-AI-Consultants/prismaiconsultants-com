@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ConversionTracker } from "@/components/analytics/conversion-tracker";
 import "./globals.css";
 
 const inter = Inter({
@@ -191,6 +192,8 @@ export default function RootLayout({
         <SiteNav />
         <main className="min-h-screen">{children}</main>
         <SiteFooter />
+        {/* Conversion events for the site loop (~/prism/site-loop). */}
+        <ConversionTracker />
         {/* AI assistant (talk or type). Served by prism-voice-live on the VPS; edit ~/prism/voice-live/widget.js, not here. */}
         <Script
           src="https://voice.srv1030637.hstgr.cloud/live/widget.js"
