@@ -4,6 +4,13 @@ import { useState } from "react";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Card, CardContent } from "@/components/ui/card";
+import { CalendlyEmbed } from "@/components/ui/calendly-embed";
+
+// Site loop 2026-11-20 (P1): funnel events so we can see where scorecard visitors drop off.
+function trackStep(name: string, data: Record<string, string> = {}) {
+  const u = (window as unknown as { umami?: { track: (n: string, d?: Record<string, string>) => void } }).umami;
+  if (u && typeof u.track === "function") u.track(name, { page: "/ai-readiness-scorecard", ...data });
+}
 
 const questions = [
   {
@@ -127,6 +134,7 @@ export function ScorecardClient() {
   };
 
   const handleShowResults = () => {
+    trackStep("scorecard_complete", { score: String(totalScore) });
     setShowEmailCapture(true);
   };
 
@@ -148,6 +156,7 @@ export function ScorecardClient() {
     } catch {
       // Continue even if capture fails
     }
+    trackStep("scorecard_email", { score: String(totalScore) });
     setSubmitting(false);
     setShowEmailCapture(false);
     setShowResults(true);
@@ -190,23 +199,28 @@ export function ScorecardClient() {
                 <p className="text-sm font-semibold text-accent mb-8">
                   {tier.cta}
                 </p>
-                <div className="rounded-lg bg-accent/10 border border-accent/20 p-4 mb-6">
-                  <p className="text-sm text-accent font-medium">
-                    Thanks for taking the scorecard. We will follow up with your personalized recommendations.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                  <a
-                    href="https://calendly.com/prismaiconsultants/introductory-call"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-accent px-6 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90"
-                  >
-                    Book a Free Strategy Call
-                  </a>
-                </div>
+                <a
+                  href="#book-review"
+                  className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-accent px-6 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+                >
+                  Pick a time to go over your score
+                </a>
               </CardContent>
             </Card>
+
+            {/* Site loop P1 (2026-11-20): book right here, name and email already filled in. */}
+            <div id="book-review" className="mt-12 scroll-mt-24">
+              <h2 className="text-2xl font-extrabold text-foreground mb-2">
+                Go over your {totalScore} out of 25 with Dr. Jeff
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                A free intro call. We walk through your score and show you the first system we would
+                install in your business. You leave with a plan whether you work with us or not.
+              </p>
+              <CalendlyEmbed
+                url={`https://calendly.com/prismaiconsultants/introductory-call?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`}
+              />
+            </div>
 
             {/* Score breakdown */}
             <div className="mt-8 grid gap-3">
