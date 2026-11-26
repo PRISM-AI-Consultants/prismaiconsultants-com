@@ -56,6 +56,7 @@ const linkGroups = [
     links: [
       { label: "Blog", href: "/blog" },
       { label: "About", href: "/about" },
+      { label: "Refer & Partner", href: "/partners" },
       { label: "Contact", href: "/contact" },
     ],
   },

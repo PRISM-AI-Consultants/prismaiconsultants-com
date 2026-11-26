@@ -6,14 +6,10 @@ import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { StatsBar } from "@/components/ui/stats-bar";
 import { getFacts } from "@/lib/facts";
-import { TestimonialCard } from "@/components/ui/testimonial-card";
 import { VideoTestimonialCarousel } from "@/components/ui/video-testimonial-carousel";
 import { PortfolioCard } from "@/components/content/portfolio-card";
 import { Card, CardContent } from "@/components/ui/card";
-import { ReferralForm } from "@/components/ui/referral-form";
-import { getEvents } from "@/lib/events";
 import { portfolioItems } from "@/data/portfolio";
-import { testimonials } from "@/data/testimonials";
 import { MISSION, prismValues } from "@/data/values";
 
 export const metadata: Metadata = {
@@ -61,47 +57,42 @@ const statsFor = (f: Record<string, string>) => [
   { value: f.coaching_sessions, label: "Coaching Sessions Delivered" },
 ];
 
-const steps = [
-  {
-    number: 1,
-    name: "Momentum Sprint",
-    price: "$4,500",
-    description: "90-day accelerator with multiple AI systems deployed.",
-  },
-  {
-    number: 2,
-    name: "AI Partnership",
-    price: "From $2,500/mo",
-    description: "Your embedded AI partner. Three tiers by scope: Core, Partner (from $7,500/mo, board-level), and Enterprise. Weekly strategy, continuous builds, a team that ships.",
-  },
-  {
-    number: 3,
-    name: "Workshops",
-    price: "$15,000",
-    description: "Team and organizational AI training, customized to your operations.",
-  },
-  {
-    number: 4,
-    name: "Speaking & Keynotes",
-    price: "$20,000",
-    description: "Stage-tested keynotes and breakout sessions on practical AI for business.",
-  },
+const coreIncludes = [
+  "Weekly strategy sessions with Dr. Jeff",
+  "Continuous builds: we ship working systems, not slide decks",
+  "Unlimited team access",
+  "Room to grow into Partner (from $7,500/mo, board-level) or Enterprise",
 ];
 
-const featuredTestimonials = testimonials.slice(0, 3);
+
+// Named voices on the homepage. Every person is CLEARED in the consent registry
+// (check.py run 2026-11-26) and each quote is from the cleared clip linked here.
+// Ryan: label as a PRISM client only, never name her firm. Will Brown: business name not granted.
+const namedVoices = [
+  {
+    quote: "I've learned things in these three sessions that are going to change the way I do business.",
+    person: "Ryan Shepherd",
+    role: "PRISM client, after her third session",
+    video: "https://www.youtube.com/watch?v=q-YXdG2e66w",
+  },
+  {
+    quote: "It lets me do what I... was actually geared... geared to do. Be in the driver's seat.",
+    person: "Darrell Bell",
+    role: "Founder and CEO, Black Wall Street On This Day",
+    video: "https://www.youtube.com/watch?v=ZaV_Vb4-CZk",
+  },
+  {
+    quote: "I will say this experience has been mind-blowing... being in a room, being able to really touch everything and put it together.",
+    person: "Dr. Will Brown",
+    role: "Founder to Builder workshop",
+    video: "https://www.youtube.com/watch?v=x_f85YCrc6U",
+  },
+];
 const featuredPortfolio = portfolioItems.filter((item) => item.featured);
 
-// Chapters where a PRISM consultant sits. Keep names only for people with a
-// signed release in the consent registry.
-const bniChapters = [
-  { chapter: "BNI Allentown West", when: "Wednesdays, 11 AM", who: "Dr. Jeff Bullock and Dan Garrett, Certified PRISM AI Consultant" },
-  // Day/time from BNI's own chapter page (bnidvr.com), checked 2026-09-26.
-  { chapter: "BNI Easton I", when: "Wednesdays, 11:30 AM", who: "Kwame Lewis, Certified PRISM AI Consultant" },
-];
 
 export default async function HomePage() {
   const stats = statsFor(await getFacts());
-  const events = await getEvents();
   return (
     <>
       {/* Hero */}
@@ -114,7 +105,7 @@ export default async function HomePage() {
             {/* Text column */}
             <div className="flex-1 animate-fade-in-up">
               <p className="mb-5 inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent">
-                AI Implementation Partner
+                AI Implementation Partner for Small and Mid-Size Businesses
               </p>
               <h1 className="text-5xl font-extrabold tracking-tight md:text-7xl">
                 <span className="text-foreground">We don&apos;t just talk about AI.</span>
@@ -127,21 +118,15 @@ export default async function HomePage() {
                 your real workflows, builds the systems with you, and stays until they
                 run. Deployed in days, not months.
               </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                 <a
                   href={CALENDLY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-accent px-6 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-md)] bg-accent px-7 text-base font-semibold text-accent-foreground shadow-lg shadow-accent/20 transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   Book a Free Strategy Call
                 </a>
-                <Link
-                  href="/ai-readiness-scorecard"
-                  className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] border border-border bg-transparent px-6 text-base font-medium text-foreground transition-colors hover:bg-muted hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Take the 2-Minute Scorecard
-                </Link>
               </div>
             </div>
             {/* Hero image column */}
@@ -157,6 +142,11 @@ export default async function HomePage() {
                   priority
                 />
               </div>
+              <p className="mt-4 text-center text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">Dr. Jeff Bullock, Pharm.D.</span>
+                <br />
+                Founder, PRISM AI Consultants
+              </p>
             </div>
           </div>
         </Container>
@@ -266,57 +256,73 @@ export default async function HomePage() {
       {/* How It Works Preview */}
       <Section className="bg-muted/30 border-y border-border">
         <Container>
-          <div className="mb-12">
+          <div className="mb-10">
             <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
               How It Works
             </h2>
             <p className="mt-3 text-lg text-muted-foreground">
-              Four clear paths to get AI implemented. Transparent pricing. No hourly billing.
+              Most business owners start with an AI Partnership. Transparent pricing. No hourly billing.
             </p>
           </div>
 
-          {/* Steps: horizontal on desktop, vertical on mobile */}
-          <div className="grid gap-6 md:grid-cols-4">
-            {steps.map((step, index) => (
-              <div key={step.name} className="relative">
-                <Card className="h-full">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center gap-3 md:flex-col md:items-start">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
-                        {step.number}
-                      </div>
-                      {/* Connecting arrow (desktop only) */}
-                      {index < steps.length - 1 && (
-                        <div className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 z-10">
-                          <ArrowRight className="h-5 w-5 text-accent/50" />
-                        </div>
-                      )}
-                      <div className="md:mt-4">
-                        <h3 className="text-lg font-bold text-foreground">
-                          {step.name}
-                        </h3>
-                        <p className="text-xl font-extrabold text-accent">
-                          {step.price}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-3 text-sm text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </CardContent>
-                </Card>
+          {/* Featured: AI Partnership (Core) */}
+          <div className="relative overflow-hidden rounded-2xl border-2 border-accent bg-background p-8 shadow-xl md:p-10">
+            <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
+            <div className="relative grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
+              <div>
+                <p className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-foreground">
+                  Our core offer
+                </p>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight md:text-3xl">
+                  AI Partnership: Core
+                </h3>
+                <p className="mt-2 text-3xl font-extrabold text-accent md:text-4xl">
+                  $2,500<span className="text-lg font-semibold text-muted-foreground">/mo</span>
+                </p>
+                <p className="mt-4 max-w-xl text-muted-foreground">
+                  PRISM is your AI business partner. We sit inside your business,
+                  find where AI pays off, build it with your team, and keep it running.
+                </p>
               </div>
-            ))}
+              <div>
+                <ul className="space-y-3">
+                  {coreIncludes.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm text-foreground">
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={CALENDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-accent px-6 text-base font-semibold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  Book a Free Call About the Partnership
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <p className="mt-2 text-center text-xs text-muted-foreground">
+                  Free intro call. No pitch deck. We look at your business together.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center gap-5">
-            <Link
-              href="/activation"
-              className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:bg-accent/20"
-            >
-              Just getting started? Begin with an Activation. $1,500
-              <ArrowRight className="h-4 w-4" />
+          {/* Other paths: one quiet line so the Partnership stays the clear choice */}
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Not ready for a monthly partnership?{" "}
+            <Link href="/activation" className="font-medium text-foreground underline-offset-4 hover:underline">
+              Start with an Activation ($1,500)
             </Link>
+            . Team workshops and keynotes are on{" "}
+            <Link href="/how-it-works" className="font-medium text-foreground underline-offset-4 hover:underline">
+              the full pricing page
+            </Link>
+            .
+          </p>
+
+          <div className="mt-8 text-center">
             <Link
               href="/how-it-works"
               className="inline-flex items-center gap-2 text-accent font-medium transition-colors hover:text-accent/80"
@@ -335,17 +341,30 @@ export default async function HomePage() {
             <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
               What Our Clients Say
             </h2>
+            <p className="mt-3 text-lg text-muted-foreground">
+              Real people, named with their permission, in their own words.
+            </p>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
-            {featuredTestimonials.map((t) => (
-              <TestimonialCard
-                key={t.id}
-                quote={t.quote}
-                author={t.author}
-                title={t.title}
-                company={t.company}
-                metric={t.metric}
-              />
+            {namedVoices.map((v) => (
+              <figure key={v.person} className="flex flex-col rounded-[var(--radius-md)] border border-border bg-background p-6">
+                <span className="text-4xl leading-none text-accent" aria-hidden>&ldquo;</span>
+                <blockquote className="-mt-4 flex-1 text-base italic text-muted-foreground">
+                  {v.quote}
+                </blockquote>
+                <figcaption className="mt-6">
+                  <p className="text-sm font-semibold text-foreground">{v.person}</p>
+                  <p className="text-xs text-muted-foreground">{v.role}</p>
+                  <a
+                    href={v.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent/80"
+                  >
+                    Watch the video <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </Container>
@@ -363,7 +382,15 @@ export default async function HomePage() {
             </p>
           </div>
           <VideoTestimonialCarousel />
-          <div className="mt-8 text-center">
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+            <a
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-accent px-6 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Get Results Like These: Book a Free Call
+            </a>
             <Link
               href="/results"
               className="inline-flex items-center gap-2 text-accent font-medium transition-colors hover:text-accent/80"
@@ -428,156 +455,6 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      {/* Consultant Program callout */}
-      <Section className="border-t border-border bg-muted/20">
-        <Container>
-          <div className="grid items-center gap-8 md:grid-cols-5">
-            <div className="md:col-span-3">
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-                For operators and domain experts
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-                Run your own AI practice
-              </h2>
-              <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-                Become a Certified PRISM Consultant. You bring the industry and
-                the relationships. We bring the method, the team, and the brand.
-                You keep the majority of what you earn.
-              </p>
-            </div>
-            <div className="md:col-span-2 md:text-right">
-              <Link
-                href="/certified"
-                className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-accent px-6 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Explore the program
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Where to see us — live from the public events calendar */}
-      <Section className="border-t border-border">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.6fr] lg:gap-16">
-            <div className="lg:pt-2">
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-                In person
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-                Where to see us
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                This business runs on relationships, not ads. Come find us at a
-                room near you. You are welcome as our guest.
-              </p>
-              {/* PRISM in BNI. Dan and Kwame signed releases 2026-08-14 (consent registry). */}
-              <div className="mt-8 rounded-[var(--radius-md)] border border-border p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-                  PRISM in BNI
-                </p>
-                <ul className="mt-3 space-y-3">
-                  {bniChapters.map((c) => (
-                    <li key={c.chapter}>
-                      <p className="font-bold text-foreground">
-                        {c.chapter}
-                        {c.when && <span className="font-normal text-muted-foreground"> · {c.when}</span>}
-                      </p>
-                      <p className="text-sm text-muted-foreground">{c.who}</p>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent/80"
-                >
-                  Visit as our guest <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-            <ul>
-              {events.map((e, i) => (
-                <li
-                  key={i}
-                  className={`flex flex-col gap-1 border-t border-border py-6 first:border-t-0 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-x-8 sm:gap-y-0 ${
-                    i === 0 ? "relative pl-4 sm:pl-6" : ""
-                  }`}
-                >
-                  {i === 0 && (
-                    <span className="absolute left-0 top-6 bottom-6 w-[3px] rounded-full bg-accent" />
-                  )}
-                  <div>
-                    <div className="text-base font-bold leading-tight text-accent sm:text-lg">
-                      {e.when}
-                    </div>
-                    {i === 0 && (
-                      <div className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        Next up
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 className="text-lg font-bold tracking-tight sm:text-xl">
-                        {e.title}
-                      </h3>
-                      <span className="rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent">
-                        {e.tag}
-                      </span>
-                    </div>
-                    {e.where && (
-                      <p className="mt-1 text-sm text-muted-foreground">{e.where}</p>
-                    )}
-                    {e.note && (
-                      <p className="mt-2 text-muted-foreground">{e.note}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Referral Partner program */}
-      <Section className="border-t border-border">
-        <Container>
-          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-                For anyone with a network
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-                Send us a business. Earn 10%.
-              </h2>
-              <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-                Know a business owner who needs AI done right? Refer them. When
-                they become a client, you earn 10% of the first $100,000 they
-                pay us, every month, for a full year. Refer as many as you like.
-              </p>
-              <ul className="mt-6 space-y-3 text-muted-foreground">
-                {[
-                  "Refer anyone. You never sign anything to send us a name.",
-                  "They become a client. We do the work and close it.",
-                  "You get paid. 10% of collected revenue, monthly, for 12 months. Above $100,000 the rate steps down, and one client tops out at $50,000.",
-                ].map((step, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
-                      {i + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <ReferralForm />
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* Final CTA */}
       <Section className="border-t border-border bg-muted/30">
         <Container size="md">
@@ -607,6 +484,12 @@ export default async function HomePage() {
                 Tell Us What Agent You Need
               </a>
             </div>
+            <nav aria-label="Other ways to work with us" className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border pt-6 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">Other ways to work with us:</span>
+              <Link href="/partners#refer" className="hover:text-foreground">Refer a business (earn 10%)</Link>
+              <Link href="/partners#certified" className="hover:text-foreground">Become a Certified Consultant</Link>
+              <Link href="/partners#events" className="hover:text-foreground">Meet us in person</Link>
+            </nav>
           </div>
         </Container>
       </Section>
