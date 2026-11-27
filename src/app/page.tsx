@@ -279,6 +279,9 @@ export default async function HomePage() {
                 <p className="mt-2 text-3xl font-extrabold text-accent md:text-4xl">
                   $2,500<span className="text-lg font-semibold text-muted-foreground">/mo</span>
                 </p>
+                <p className="mt-1 text-sm font-medium text-foreground">
+                  Month to month. Cancel anytime.
+                </p>
                 <p className="mt-4 max-w-xl text-muted-foreground">
                   PRISM is your AI business partner. We sit inside your business,
                   find where AI pays off, build it with your team, and keep it running.

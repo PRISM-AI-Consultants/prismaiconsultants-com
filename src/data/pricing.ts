@@ -7,7 +7,7 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Core",
     price: "From $2,500",
-    priceNote: "per month",
+    priceNote: "per month, month to month, cancel anytime",
     description:
       "Your embedded AI partner. Weekly strategy, continuous builds, and a team that ships working software into your business every month.",
     features: [
